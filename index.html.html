@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiesta Familiar 2026 – FIC UNSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0a1f4e; --navy-dark:#071840;
+  --orange:#f4621f; --orange-light:#ff8c4b;
+  --teal:#1ab5a0;
+  --green:#27ae60; --green-light:#2ecc71;
+  --white:#ffffff; --cream:#f5f0e8;
+  --gray-mid:#b0a99a;
+  --lose:#c0392b;
+  --tab-futsal-v:#f4621f; --tab-futsal-d:#e91e8c;
+  --tab-voley:#1ab5a0; --tab-basket:#f39c12;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;background-color:var(--navy);background-image:radial-gradient(ellipse at 20% 10%,rgba(244,98,31,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(26,181,160,.10) 0%,transparent 55%);min-height:100vh;color:var(--white);}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding:13px 26px;background:rgba(7,24,64,.93);border-bottom:2px solid var(--orange);position:sticky;top:0;z-index:100;gap:12px;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.logo-circle{width:58px;height:58px;border-radius:50%;border:2px solid var(--orange);overflow:hidden;flex-shrink:0;background:var(--cream);display:flex;align-items:center;justify-content:center;}
+.logo-fallback{font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--navy);text-align:center;line-height:1.2;padding:3px;}
+.header-title h1{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--white);line-height:1;}
+.header-title h1 span{color:var(--orange);}
+.header-title p{font-size:11px;color:var(--teal);letter-spacing:3px;text-transform:uppercase;margin-top:2px;}
+.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;border:none;text-transform:uppercase;transition:all .2s;white-space:nowrap;}
+.btn-orange{background:var(--orange);color:var(--white);}
+.btn-orange:hover{background:var(--orange-light);}
+.btn-outline-teal{background:transparent;color:var(--teal);border:1.5px solid var(--teal);}
+.btn-outline-teal:hover{background:rgba(26,181,160,.12);}
+.btn-green{background:var(--green);color:var(--white);}
+.btn-green:hover{background:var(--green-light);}
+.btn-outline-green{background:transparent;color:var(--green-light);border:1.5px solid var(--green-light);}
+.btn-outline-green:hover{background:rgba(46,204,113,.12);}
+.btn-sm{padding:6px 12px;font-size:13px;}
+
+.live-badge{display:flex;align-items:center;gap:5px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--teal);text-transform:uppercase;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+/* TABS BAR */
+.tabs-bar{display:flex;background:rgba(7,24,64,.7);border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none;}
+.tabs-bar::-webkit-scrollbar{display:none;}
+.tab-btn{padding:13px 22px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-mid);background:transparent;border:none;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;}
+.tab-btn:hover{color:var(--white);}
+.tab-btn.active-futsal-v{color:var(--tab-futsal-v);border-bottom-color:var(--tab-futsal-v);}
+.tab-btn.active-futsal-d{color:var(--tab-futsal-d);border-bottom-color:var(--tab-futsal-d);}
+.tab-btn.active-voley{color:var(--tab-voley);border-bottom-color:var(--tab-voley);}
+.tab-btn.active-basket{color:var(--tab-basket);border-bottom-color:var(--tab-basket);}
+
+/* SPORT PANEL */
+.sport-panel{display:none;padding:22px 18px 60px;max-width:1400px;margin:0 auto;}
+.sport-panel.active{display:block;}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:5px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:3px;color:var(--white);margin-bottom:16px;}
+
+/* STATUS */
+.status-bar{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:9px 14px;margin-bottom:16px;font-size:13px;}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.status-dot.green{background:var(--teal);animation:pulse 2s infinite;}
+.status-dot.yellow{background:#f39c12;}
+.status-dot.red{background:var(--lose);}
+.status-text{color:var(--gray-mid);}
+.status-text strong{color:var(--white);}
+
+/* BRACKET */
+.bracket-container{overflow-x:auto;padding-bottom:12px;}
+.bracket{display:flex;align-items:stretch;min-width:960px;}
+.round{display:flex;flex-direction:column;align-items:center;flex:1;padding:0 5px;}
+.round-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;text-align:center;}
+.round-matches{display:flex;flex-direction:column;width:100%;flex:1;}
+.match-wrapper{display:flex;align-items:center;justify-content:center;flex:1;padding:4px 0;position:relative;}
+.connector-svg{position:absolute;right:-24px;top:0;width:24px;height:100%;z-index:1;pointer-events:none;overflow:visible;}
+.match-outer-wrap{display:flex;align-items:stretch;position:relative;z-index:2;}
+.match-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:7px;width:165px;overflow:hidden;transition:border-color .2s;}
+.match-card:hover{border-color:rgba(244,98,31,.4);}
+.match-card.finished{border-color:rgba(26,181,160,.35);}
+.match-card.final-card{width:178px;border:1.5px solid var(--orange);}
+.match-id{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray-mid);padding:4px 9px;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.06);}
+.match-team{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;gap:4px;border-bottom:1px solid rgba(255,255,255,.04);}
+.match-team:last-of-type{border-bottom:none;}
+.team-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:105px;letter-spacing:.4px;}
+.team-name.tbd{color:var(--gray-mid);font-style:italic;}
+.team-score{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);min-width:22px;text-align:right;line-height:1;}
+.team-score.winner{color:var(--teal);}
+.team-score.loser{color:var(--lose);opacity:.7;}
+.match-team.winner-team{background:rgba(26,181,160,.08);}
+.match-team.loser-team{background:rgba(0,0,0,.1);}
+.champion-box{background:linear-gradient(135deg,rgba(244,98,31,.18),rgba(26,181,160,.12));border:2px solid var(--orange);border-radius:10px;padding:16px 18px;text-align:center;min-width:178px;margin-top:10px;}
+.champion-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:5px;}
+.champion-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--white);}
+.champion-name.empty{color:var(--gray-mid);font-size:15px;}
+.trophy-icon{font-size:26px;margin-bottom:4px;}
+.last-update{font-size:12px;color:var(--gray-mid);margin-top:10px;text-align:right;}
+
+/* HORA / CANCHA en tarjeta */
+.match-meta-hora{font-family:'Bebas Neue',sans-serif;font-size:16px;font-weight:700;color:var(--teal);letter-spacing:1px;text-align:center;padding:5px 9px 4px;background:rgba(26,181,160,.1);border-top:1px solid rgba(26,181,160,.2);}
+.match-cancha-badge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:0;
+  color:var(--navy-dark);background:var(--orange);
+  padding:8px 4px;min-width:22px;
+  border-radius:0 7px 7px 0;
+  flex-shrink:0;
+  line-height:1.15;
+  text-align:center;
+}
+.match-cancha-badge span{display:block;}
+
+/* MODAL BASE */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.80);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal{background:#0d1f4a;border-radius:10px;width:95%;max-width:700px;max-height:93vh;overflow-y:auto;padding:22px 26px;}
+.modal-admin{border:1.5px solid var(--orange);}
+.modal-results{border:1.5px solid var(--green);}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px;}
+.modal-title-admin{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--orange);}
+.modal-title-results{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--green-light);}
+.modal-close{background:none;border:none;color:var(--gray-mid);font-size:22px;cursor:pointer;line-height:1;}
+.modal-close:hover{color:var(--white);}
+
+/* LOGIN */
+.login-form{display:flex;flex-direction:column;gap:13px;max-width:290px;margin:0 auto;}
+.form-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:3px;}
+.form-input{width:100%;padding:10px 13px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);border-radius:5px;color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;outline:none;}
+.form-input:focus{border-color:var(--orange);}
+.form-input-green:focus{border-color:var(--green);}
+.form-error{color:#e74c3c;font-size:13px;text-align:center;display:none;}
+
+/* SPORT SELECTOR (inside modals) */
+.modal-sport-tabs{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap;}
+.modal-sport-tab{padding:6px 14px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1.5px solid rgba(255,255,255,.15);background:transparent;color:var(--gray-mid);transition:all .2s;}
+.modal-sport-tab.active-admin{background:var(--orange);color:var(--white);border-color:var(--orange);}
+.modal-sport-tab.active-results{background:var(--green);color:var(--white);border-color:var(--green);}
+
+/* ADMIN SETUP */
+.admin-section-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin:14px 0 7px;padding-bottom:4px;border-bottom:1px solid rgba(26,181,160,.2);}
+.admin-note{font-size:12px;color:var(--gray-mid);font-style:italic;margin-bottom:10px;line-height:1.6;}
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:7px;margin-bottom:11px;}
+.team-input-wrap{display:flex;flex-direction:column;gap:2px;}
+.team-slot-label{font-size:11px;color:var(--gray-mid);letter-spacing:1px;}
+.team-input{width:100%;padding:7px 10px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:4px;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;outline:none;}
+.team-input:focus{border-color:var(--teal);}
+.matchup-row{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:9px 12px;margin-bottom:6px;flex-wrap:wrap;}
+.matchup-label{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--orange);min-width:50px;}
+.matchup-select{flex:1;min-width:105px;padding:6px 8px;background:#0d1f4a;border:1.5px solid rgba(255,255,255,.25);border-radius:4px;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;outline:none;cursor:pointer;}
+.matchup-select option{background:#0d1f4a;color:var(--white);}
+.matchup-select:focus{border-color:var(--teal);}
+.vs-text{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gray-mid);}
+.matchup-meta{display:flex;align-items:center;gap:7px;width:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.06);}
+.matchup-meta-label{font-size:11px;color:var(--gray-mid);letter-spacing:1px;white-space:nowrap;}
+.hora-select{width:115px;padding:6px 8px;background:#0d1f4a;border:1.5px solid rgba(255,255,255,.25);border-radius:4px;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;outline:none;cursor:pointer;color-scheme:dark;}
+.hora-select:focus{border-color:var(--teal);}
+.cancha-select{padding:6px 8px;background:#0d1f4a;border:1.5px solid rgba(255,255,255,.25);border-radius:4px;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;outline:none;cursor:pointer;}
+.cancha-select option{background:#0d1f4a;color:var(--white);}
+.cancha-select:focus{border-color:var(--teal);}
+
+/* RESULTS */
+.results-section-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green-light);margin:14px 0 7px;padding-bottom:4px;border-bottom:1px solid rgba(46,204,113,.2);}
+.admin-match-row{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:10px 13px;margin-bottom:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.admin-match-id{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green-light);min-width:52px;}
+.admin-teams{display:flex;align-items:center;gap:6px;flex:1;min-width:175px;}
+.admin-team-name{font-size:13px;font-weight:600;color:var(--white);flex:1;text-align:center;}
+.score-input{width:50px;padding:5px 4px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:4px;color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:22px;text-align:center;outline:none;}
+.score-input:focus{border-color:var(--green);}
+.vs-label{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--gray-mid);}
+.btn-save-match{padding:6px 13px;background:var(--green);color:var(--white);border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;text-transform:uppercase;transition:opacity .2s;}
+.btn-save-match:hover{opacity:.85;}
+.btn-save-match:disabled{opacity:.35;cursor:default;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;padding:9px 18px;border-radius:5px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;display:none;z-index:999;}
+
+footer{text-align:center;padding:18px;font-size:11px;color:var(--gray-mid);border-top:1px solid rgba(255,255,255,.06);letter-spacing:1px;}
+footer span{color:var(--orange);}
+
+@media(max-width:580px){
+  header{padding:10px 12px;}
+  .header-title h1{font-size:17px;}
+  .btn{padding:6px 10px;font-size:11px;}
+  .sport-panel{padding:14px 9px 40px;}
+  .modal{padding:16px 13px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="logo-circle"><div class="logo-fallback">FIESTA<br>FAM</div></div>
+    <div class="header-title">
+      <h1>Fiesta <span>Familiar</span> 2026</h1>
+      <p>🏆 Campeonato Deportivo · FIC UNSA</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live-badge"><div class="live-dot"></div>En vivo</div>
+    <button class="btn btn-green" onclick="openResultsModal()">📋 Resultados</button>
+    <button class="btn btn-outline-teal" onclick="openAdminModal()">⚙️ Config</button>
+  </div>
+</header>
+
+<!-- SPORT TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn" id="tab-futsal-v" onclick="switchTab('futsal-v')">⚽ Futsal Varones</button>
+  <button class="tab-btn" id="tab-futsal-d" onclick="switchTab('futsal-d')">⚽ Futsal Damas</button>
+  <button class="tab-btn" id="tab-voley"    onclick="switchTab('voley')"  >🏐 Vóley</button>
+  <button class="tab-btn" id="tab-basket"   onclick="switchTab('basket')" >🏀 Básquet</button>
+</div>
+
+<!-- PANELS -->
+<div class="sport-panel" id="panel-futsal-v"></div>
+<div class="sport-panel" id="panel-futsal-d"></div>
+<div class="sport-panel" id="panel-voley"></div>
+<div class="sport-panel" id="panel-basket"></div>
+
+<footer><p>Fiesta Familiar 2026 · <span>FIC UNSA</span> · Facultad de Ingeniería Civil · UNSA</p></footer>
+
+<!-- ═══ MODAL CONFIGURACIÓN (naranja) ═══ -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal modal-admin">
+    <div class="modal-header">
+      <div class="modal-title-admin">⚙️ Configuración</div>
+      <button class="modal-close" onclick="closeAdminModal()">✕</button>
+    </div>
+    <!-- Login admin -->
+    <div id="adminLoginPanel">
+      <div class="login-form">
+        <div>
+          <div class="form-label">Contraseña de configuración</div>
+          <input type="password" class="form-input" id="adminPwInput" placeholder="Contraseña"
+            onkeydown="if(event.key==='Enter') doAdminLogin()">
+        </div>
+        <button class="btn btn-orange" onclick="doAdminLogin()">Ingresar</button>
+        <div class="form-error" id="adminLoginError">⚠ Contraseña incorrecta.</div>
+      </div>
+    </div>
+    <!-- Confirmación admin -->
+    <div id="adminLoginSuccess" style="display:none;flex-direction:column;align-items:center;gap:10px;padding:26px 0;">
+      <div style="font-size:42px;">✅</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--teal);">Acceso concedido</div>
+      <div style="font-size:12px;color:var(--gray-mid);">Bienvenido, Administrador</div>
+    </div>
+    <!-- Panel admin -->
+    <div id="adminPanel" style="display:none;">
+      <div class="modal-sport-tabs" id="adminSportTabs">
+        <button class="modal-sport-tab active-admin" onclick="switchAdminTab('futsal-v',this)">⚽ Futsal V</button>
+        <button class="modal-sport-tab" onclick="switchAdminTab('futsal-d',this)">⚽ Futsal D</button>
+        <button class="modal-sport-tab" onclick="switchAdminTab('voley',this)">🏐 Vóley</button>
+        <button class="modal-sport-tab" onclick="switchAdminTab('basket',this)">🏀 Básquet</button>
+      </div>
+      <div class="admin-section-title">① Equipos participantes</div>
+      <div class="admin-note">Escribe el nombre de cada equipo y guarda antes de definir los cruces.</div>
+      <div id="teamsGrid"></div>
+      <button class="btn btn-orange btn-sm" onclick="saveTeams()">Guardar equipos</button>
+      <div class="admin-section-title" style="margin-top:18px;">② Enfrentamientos (primera ronda)</div>
+      <div class="admin-note">Selecciona qué equipo enfrenta a quién en cada partido.</div>
+      <div id="matchupsGrid"></div>
+      <button class="btn btn-orange btn-sm" onclick="saveMatchups()">Guardar cruces</button>
+      <div class="admin-section-title" style="margin-top:18px;">③ Horarios y canchas</div>
+      <div class="admin-note">Asigna hora de inicio y cancha a cada partido de todas las rondas.</div>
+      <div id="scheduleGrid"></div>
+      <button class="btn btn-orange btn-sm" onclick="saveSchedule()">Guardar horarios</button>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline-teal btn-sm" onclick="resetSport()">🔄 Reiniciar deporte</button>
+        <button class="btn btn-outline-teal btn-sm" onclick="closeAdminModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL RESULTADOS (verde) ═══ -->
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal modal-results">
+    <div class="modal-header">
+      <div class="modal-title-results">📋 Ingresar Resultados</div>
+      <button class="modal-close" onclick="closeResultsModal()">✕</button>
+    </div>
+    <!-- Login resultados -->
+    <div id="resultsLoginPanel">
+      <div class="login-form">
+        <div>
+          <div class="form-label" style="color:var(--green-light);">Contraseña de resultados</div>
+          <input type="password" class="form-input form-input-green" id="resultsPwInput" placeholder="Contraseña"
+            onkeydown="if(event.key==='Enter') doResultsLogin()">
+        </div>
+        <button class="btn btn-green" onclick="doResultsLogin()">Ingresar</button>
+        <div class="form-error" id="resultsLoginError">⚠ Contraseña incorrecta.</div>
+      </div>
+    </div>
+    <!-- Confirmación resultados -->
+    <div id="resultsLoginSuccess" style="display:none;flex-direction:column;align-items:center;gap:10px;padding:26px 0;">
+      <div style="font-size:42px;">✅</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--green-light);">Listo para ingresar</div>
+      <div style="font-size:12px;color:var(--gray-mid);">Ingresa los resultados de cada partido</div>
+    </div>
+    <!-- Panel resultados -->
+    <div id="resultsPanel" style="display:none;">
+      <div class="modal-sport-tabs" id="resultsSportTabs">
+        <button class="modal-sport-tab active-results" onclick="switchResultsTab('futsal-v',this)">⚽ Futsal V</button>
+        <button class="modal-sport-tab" onclick="switchResultsTab('futsal-d',this)">⚽ Futsal D</button>
+        <button class="modal-sport-tab" onclick="switchResultsTab('voley',this)">🏐 Vóley</button>
+        <button class="modal-sport-tab" onclick="switchResultsTab('basket',this)">🏀 Básquet</button>
+      </div>
+      <div class="admin-note" style="color:var(--gray-mid);">Al guardar, el ganador avanza automáticamente y todos los visitantes ven el cambio en tiempo real.</div>
+      <div id="resultsOctavos"></div>
+      <div id="resultsCuartos"></div>
+      <div id="resultsSemis"></div>
+      <div id="resultsFinal"></div>
+      <div style="margin-top:14px;">
+        <button class="btn btn-outline-green btn-sm" onclick="closeResultsModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyBKWkLk14z4kwQ874HXrakVrH2LNHJ72ok",
+  authDomain:"fiesta-familiar-2026.firebaseapp.com",
+  databaseURL:"https://fiesta-familiar-2026-default-rtdb.firebaseio.com",
+  projectId:"fiesta-familiar-2026",
+  storageBucket:"fiesta-familiar-2026.firebasestorage.app",
+  messagingSenderId:"1021650557598",
+  appId:"1:1021650557598:web:3f61f48aa54d7f7bbbf98f"
+};
+const fbApp = initializeApp(firebaseConfig);
+const db    = getDatabase(fbApp);
+
+// ═══════════════════════════════
+//  PASSWORDS
+// ═══════════════════════════════
+const PW_ADMIN   = 'FF2026civilUNSA';
+const PW_RESULTS = 'civil2022';
+
+// ═══════════════════════════════
+//  SPORTS CONFIG
+// ═══════════════════════════════
+const SPORTS = {
+  'futsal-v':{ label:'Futsal Varones', icon:'⚽', teams:16 },
+  'futsal-d':{ label:'Futsal Damas',   icon:'⚽', teams:16 },
+  'voley':   { label:'Vóley',          icon:'🏐', teams:8  },
+  'basket':  { label:'Básquet',        icon:'🏀', teams:8  }
+};
+
+// ═══════════════════════════════
+//  STATE
+// ═══════════════════════════════
+const states = {};
+
+function blankTeams(n){ return Array.from({length:n},(_,i)=>`Equipo ${i+1}`); }
+
+function mkMatch(id,round,teamA,teamB){
+  return {id,round,teamA,teamB,scoreA:null,scoreB:null,winner:null,hora:'',cancha:''};
+}
+
+function buildBracket(teams){
+  const n = teams.length;
+  const nM = n/2;
+  const octavos = Array.from({length:nM},(_,i)=>
+    mkMatch(`P${i+1}`,0,teams[i*2]||`Equipo ${i*2+1}`,teams[i*2+1]||`Equipo ${i*2+2}`)
+  );
+  const nQ = Math.max(1, nM/2);
+  const cuartos = Array.from({length:nQ},(_,i)=>mkMatch(`Q${i+1}`,1,'Por definir','Por definir'));
+  const nS = Math.max(1, nQ/2);
+  const semis = Array.from({length:nS},(_,i)=>mkMatch(`S${i+1}`,2,'Por definir','Por definir'));
+  return { octavos, cuartos, semis, final:[mkMatch('F1',3,'Por definir','Por definir')], champion:null, lastUpdate:null };
+}
+
+function defaultState(sportId){
+  const teams = blankTeams(SPORTS[sportId].teams);
+  return { teams, ...buildBracket(teams) };
+}
+
+// ═══════════════════════════════
+//  FIREBASE LISTENERS
+// ═══════════════════════════════
+Object.keys(SPORTS).forEach(sid => {
+  states[sid] = defaultState(sid);
+  const fbRef = ref(db, `torneo_${sid}`);
+  onValue(fbRef, snap => {
+    if(snap.exists()){
+      const d = snap.val();
+      ['teams','octavos','cuartos','semis','final'].forEach(k=>{
+        if(d[k]&&!Array.isArray(d[k])) d[k]=Object.values(d[k]);
+      });
+      states[sid]=d;
+    } else {
+      set(fbRef, states[sid]);
+    }
+    renderPanel(sid);
+    if(window._resultsOpen && window._resultsSport===sid) renderResultsMatches(sid);
+    setStatus(sid,'green','<strong>Conectado</strong> · resultados en tiempo real');
+  }, ()=>setStatus(sid,'red','<strong>Sin conexión</strong>'));
+  setStatus(sid,'yellow','Conectando...');
+});
+
+function saveState(sid){
+  states[sid].lastUpdate = new Date().toISOString();
+  set(ref(db,`torneo_${sid}`), states[sid]);
+}
+
+// ═══════════════════════════════
+//  PROPAGATE
+// ═══════════════════════════════
+function propagate(st){
+  const {octavos,cuartos,semis,final:fin}=st;
+  cuartos.forEach((c,i)=>{
+    c.teamA=octavos[i*2]?.winner||'Por definir';
+    c.teamB=octavos[i*2+1]?.winner||'Por definir';
+    if(!octavos[i*2]?.winner||!octavos[i*2+1]?.winner){c.scoreA=null;c.scoreB=null;c.winner=null;}
+  });
+  if(semis.length>1){
+    semis.forEach((s,i)=>{
+      s.teamA=cuartos[i*2]?.winner||'Por definir';
+      s.teamB=cuartos[i*2+1]?.winner||'Por definir';
+      if(!cuartos[i*2]?.winner||!cuartos[i*2+1]?.winner){s.scoreA=null;s.scoreB=null;s.winner=null;}
+    });
+  } else {
+    semis[0].teamA=cuartos[0]?.winner||'Por definir';
+    semis[0].teamB=cuartos[1]?.winner||'Por definir';
+    if(!cuartos[0]?.winner||!cuartos[1]?.winner){semis[0].scoreA=null;semis[0].scoreB=null;semis[0].winner=null;}
+  }
+  fin[0].teamA=semis[0]?.winner||'Por definir';
+  fin[0].teamB=semis[semis.length>1?1:0]?.winner||'Por definir';
+  if(semis.length===1){fin[0].teamB='Por definir';}
+  if(!fin[0].teamA||fin[0].teamA==='Por definir'||!fin[0].teamB||fin[0].teamB==='Por definir'){fin[0].scoreA=null;fin[0].scoreB=null;fin[0].winner=null;}
+  st.champion=fin[0].winner||null;
+}
+
+// ═══════════════════════════════
+//  RENDER PUBLIC PANEL
+// ═══════════════════════════════
+function renderPanel(sid){
+  const panel=document.getElementById(`panel-${sid}`);
+  const st=states[sid]; const sp=SPORTS[sid];
+  if(!st||!panel) return;
+  const rounds=[];
+  if(st.octavos.length>1) rounds.push({label:'OCTAVOS',matches:st.octavos});
+  if(st.cuartos.length>1) rounds.push({label:'CUARTOS',matches:st.cuartos});
+  if(st.semis.length>0)   rounds.push({label:'SEMIFINAL',matches:st.semis});
+  rounds.push({label:'FINAL',matches:st.final});
+  const lu=st.lastUpdate?`Última actualización: ${new Date(st.lastUpdate).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}`:'';
+  panel.innerHTML=`
+    <div class="section-label">Campeonato Deportivo 2026</div>
+    <div class="section-title">${sp.icon} ${sp.label.toUpperCase()}</div>
+    <div class="status-bar" id="status-${sid}">
+      <div class="status-dot yellow" id="statusDot-${sid}"></div>
+      <div class="status-text" id="statusText-${sid}">Conectando...</div>
+    </div>
+    <div class="bracket-container"><div class="bracket" id="bracket-${sid}"></div></div>
+    <div class="last-update">${lu}</div>
+  `;
+  renderBracketEl(document.getElementById(`bracket-${sid}`),rounds,st.champion);
+}
+
+function renderBracketEl(container,rounds,champion){
+  container.innerHTML='';
+  rounds.forEach((round,ri)=>{
+    const isLast=ri===rounds.length-1;
+    const roundDiv=document.createElement('div');
+    roundDiv.className='round';
+    const titleDiv=document.createElement('div');
+    titleDiv.className='round-title';
+    titleDiv.textContent=round.label;
+    roundDiv.appendChild(titleDiv);
+    const matchesDiv=document.createElement('div');
+    matchesDiv.className='round-matches';
+    round.matches.forEach((match,mi)=>{
+      const wrapper=document.createElement('div');
+      wrapper.className='match-wrapper';
+      wrapper.appendChild(buildMatchCard(match,isLast));
+      if(!isLast) wrapper.appendChild(buildConnectorSVG(mi));
+      matchesDiv.appendChild(wrapper);
+    });
+    roundDiv.appendChild(matchesDiv);
+    if(isLast){
+      const cb=document.createElement('div');
+      cb.className='champion-box';
+      cb.style.marginTop='9px';
+      cb.innerHTML=`<div class="trophy-icon">🏆</div><div class="champion-label">Campeón</div><div class="champion-name ${champion?'':'empty'}">${champion||'Por definir'}</div>`;
+      roundDiv.appendChild(cb);
+    }
+    container.appendChild(roundDiv);
+  });
+}
+
+function buildMatchCard(match,isFinal){
+  const hora   = match.hora||'';
+  const cancha = match.cancha||'';
+
+  // Wrapper externo que agrupa tarjeta + badge lateral
+  const outer=document.createElement('div');
+  outer.className='match-outer-wrap';
+
+  const card=document.createElement('div');
+  card.className='match-card'+(isFinal?' final-card':'')+(match.winner?' finished':'');
+  // Si hay cancha, el borde derecho de la card queda recto (el badge hace de borde)
+  if(cancha) card.style.borderRadius='7px 0 0 7px';
+
+  const idBar=document.createElement('div');
+  idBar.className='match-id';
+  idBar.textContent=`PARTIDO ${match.id}`;
+  card.appendChild(idBar);
+
+  const fin=match.winner!==null;
+  ['A','B'].forEach(side=>{
+    const team =side==='A'?match.teamA:match.teamB;
+    const score=side==='A'?match.scoreA:match.scoreB;
+    const isW=fin&&match.winner===team;
+    const isL=fin&&match.winner!==team;
+    const isTbd=team==='Por definir';
+    const row=document.createElement('div');
+    row.className='match-team'+(isW?' winner-team':isL?' loser-team':'');
+    const nameEl=document.createElement('div');
+    nameEl.className='team-name'+(isTbd?' tbd':'');
+    nameEl.textContent=isTbd?'Por definir':team;
+    nameEl.title=team;
+    const scoreEl=document.createElement('div');
+    scoreEl.className='team-score'+(isW?' winner':isL?' loser':'');
+    scoreEl.textContent=score!==null?score:'–';
+    row.appendChild(nameEl);
+    row.appendChild(scoreEl);
+    card.appendChild(row);
+  });
+
+  // Hora al pie de la card
+  if(hora){
+    const horaEl=document.createElement('div');
+    horaEl.className='match-meta-hora';
+    horaEl.textContent='🕐 '+hora;
+    card.appendChild(horaEl);
+  }
+
+  outer.appendChild(card);
+
+  // Cancha como badge vertical lateral derecho
+  if(cancha){
+    const badge=document.createElement('div');
+    badge.className='match-cancha-badge';
+    badge.innerHTML = cancha.split('').map(ch => ch===' ' ? '<span>&nbsp;</span>' : `<span>${escH(ch)}</span>`).join('');
+    outer.appendChild(badge);
+  }
+
+  return outer;
+}
+
+function buildConnectorSVG(mi){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','connector-svg');
+  svg.setAttribute('viewBox','0 0 24 100');
+  svg.setAttribute('preserveAspectRatio','none');
+  const c='rgba(255,255,255,0.18)', sw='1.5';
+  const isTop=mi%2===0;
+  const mkLine=(x1,y1,x2,y2)=>{
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+    l.setAttribute('stroke',c);l.setAttribute('stroke-width',sw);
+    return l;
+  };
+  svg.appendChild(mkLine(0,50,12,50));
+  svg.appendChild(mkLine(12,50,12,isTop?100:0));
+  if(isTop) svg.appendChild(mkLine(12,100,24,100));
+  return svg;
+}
+
+function setStatus(sid,type,msg){
+  const dot=document.getElementById(`statusDot-${sid}`);
+  const txt=document.getElementById(`statusText-${sid}`);
+  if(dot) dot.className='status-dot '+type;
+  if(txt) txt.innerHTML=msg;
+}
+
+// ═══════════════════════════════
+//  PUBLIC TABS
+// ═══════════════════════════════
+window.switchTab=function(sid){
+  document.querySelectorAll('.sport-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.className='tab-btn');
+  document.getElementById(`panel-${sid}`).classList.add('active');
+  document.getElementById(`tab-${sid}`).classList.add(`active-${sid}`);
+};
+
+// ═══════════════════════════════
+//  MODAL CONFIGURACIÓN
+// ═══════════════════════════════
+let adminLoggedIn=false;
+window._adminSport='futsal-v';
+
+window.openAdminModal=function(){
+  document.getElementById('adminModal').style.display='flex';
+  if(!adminLoggedIn){
+    document.getElementById('adminLoginPanel').style.display='block';
+    document.getElementById('adminPanel').style.display='none';
+    document.getElementById('adminLoginSuccess').style.display='none';
+  } else { showAdminPanel(); }
+  document.getElementById('adminPwInput').value='';
+  document.getElementById('adminLoginError').style.display='none';
+  setTimeout(()=>document.getElementById('adminPwInput').focus(),100);
+};
+window.closeAdminModal=function(){ document.getElementById('adminModal').style.display='none'; };
+
+window.doAdminLogin=function(){
+  if(document.getElementById('adminPwInput').value===PW_ADMIN){
+    adminLoggedIn=true;
+    document.getElementById('adminLoginPanel').style.display='none';
+    const ok=document.getElementById('adminLoginSuccess');
+    ok.style.display='flex';
+    setTimeout(()=>{ok.style.display='none';showAdminPanel();},1400);
+  } else {
+    document.getElementById('adminLoginError').style.display='block';
+    document.getElementById('adminPwInput').value='';
+    document.getElementById('adminPwInput').focus();
+  }
+};
+
+function showAdminPanel(){
+  document.getElementById('adminLoginPanel').style.display='none';
+  document.getElementById('adminLoginSuccess').style.display='none';
+  document.getElementById('adminPanel').style.display='block';
+  renderAdminSetup(window._adminSport);
+}
+
+window.switchAdminTab=function(sid,btn){
+  window._adminSport=sid;
+  document.querySelectorAll('#adminSportTabs .modal-sport-tab').forEach(b=>b.classList.remove('active-admin'));
+  btn.classList.add('active-admin');
+  renderAdminSetup(sid);
+};
+
+function renderAdminSetup(sid){
+  renderTeamsGrid(sid);
+  renderMatchupsGrid(sid);
+  renderScheduleGrid(sid);
+}
+
+function renderTeamsGrid(sid){
+  const st=states[sid]; const n=SPORTS[sid].teams;
+  const grid=document.getElementById('teamsGrid');
+  if(!grid) return;
+  const div=document.createElement('div'); div.className='teams-grid';
+  for(let i=0;i<n;i++){
+    const wrap=document.createElement('div'); wrap.className='team-input-wrap';
+    wrap.innerHTML=`<span class="team-slot-label">Equipo ${i+1}</span><input class="team-input" id="team_${sid}_${i}" type="text" value="${escH((st.teams&&st.teams[i])||`Equipo ${i+1}`)}" placeholder="Nombre" maxlength="28">`;
+    div.appendChild(wrap);
+  }
+  grid.innerHTML=''; grid.appendChild(div);
+}
+
+window.saveTeams=function(){
+  const sid=window._adminSport; const st=states[sid]; const n=SPORTS[sid].teams;
+  const teams=[];
+  for(let i=0;i<n;i++){
+    const v=document.getElementById(`team_${sid}_${i}`)?.value.trim();
+    teams.push(v||`Equipo ${i+1}`);
+  }
+  st.teams=teams; saveState(sid); renderMatchupsGrid(sid); showToast('✓ Equipos guardados');
+};
+
+function renderMatchupsGrid(sid){
+  const st=states[sid]; const grid=document.getElementById('matchupsGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  const teams=st.teams||blankTeams(SPORTS[sid].teams);
+  st.octavos.forEach((match,i)=>{
+    const row=document.createElement('div'); row.className='matchup-row';
+    const opA=teams.map(t=>`<option value="${escH(t)}" ${match.teamA===t?'selected':''}>${escH(t)}</option>`).join('');
+    const opB=teams.map(t=>`<option value="${escH(t)}" ${match.teamB===t?'selected':''}>${escH(t)}</option>`).join('');
+    row.innerHTML=`<div class="matchup-label">P${i+1}</div><select class="matchup-select" id="mu_a_${sid}_${i}">${opA}</select><span class="vs-text">VS</span><select class="matchup-select" id="mu_b_${sid}_${i}">${opB}</select>`;
+    grid.appendChild(row);
+  });
+}
+
+window.saveMatchups=function(){
+  const sid=window._adminSport; const st=states[sid];
+  st.octavos.forEach((match,i)=>{
+    const a=document.getElementById(`mu_a_${sid}_${i}`)?.value;
+    const b=document.getElementById(`mu_b_${sid}_${i}`)?.value;
+    if(a&&b){ match.teamA=a; match.teamB=b; match.scoreA=null; match.scoreB=null; match.winner=null; }
+  });
+  propagate(st); saveState(sid); renderScheduleGrid(sid); showToast('✓ Cruces guardados — llave lista');
+};
+
+// ─── Schedule grid ───
+const CANCHAS = ['Cancha 1','Cancha 2','Cancha 3','Cancha 4'];
+
+function renderScheduleGrid(sid){
+  const st=states[sid];
+  const grid=document.getElementById('scheduleGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+
+  const allRounds=[
+    {label:'Octavos de Final', matches:st.octavos},
+    {label:'Cuartos de Final', matches:st.cuartos},
+    {label:'Semifinal',        matches:st.semis  },
+    {label:'Final',            matches:st.final  }
+  ];
+
+  allRounds.forEach(({label,matches})=>{
+    if(!matches||matches.length===0) return;
+    const sec=document.createElement('div');
+    sec.innerHTML=`<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray-mid);margin:10px 0 5px;">${label}</div>`;
+    matches.forEach((match)=>{
+      const tA=match.teamA==='Por definir'?'?':match.teamA;
+      const tB=match.teamB==='Por definir'?'?':match.teamB;
+      const canchaOpts=`<option value="">— sin asignar —</option>`+CANCHAS.map(c=>`<option value="${c}" ${match.cancha===c?'selected':''}>${c}</option>`).join('');
+      const row=document.createElement('div');
+      row.className='matchup-row';
+      row.innerHTML=`
+        <div class="matchup-label" style="color:var(--teal);">${match.id}</div>
+        <div style="flex:1;min-width:120px;font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escH(tA)} vs ${escH(tB)}</div>
+        <div style="display:flex;align-items:center;gap:8px;width:100%;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.06);">
+          <span style="font-size:10px;color:var(--gray-mid);white-space:nowrap;">🕐 Hora:</span>
+          <input type="time" class="hora-select" id="hora_${sid}_${match.id}" value="${match.hora||''}" step="300">
+          <span style="font-size:10px;color:var(--gray-mid);white-space:nowrap;">📍 Cancha:</span>
+          <select class="cancha-select" id="cancha_${sid}_${match.id}">${canchaOpts}</select>
+        </div>
+      `;
+      sec.appendChild(row);
+    });
+    grid.appendChild(sec);
+  });
+}
+
+window.saveSchedule=function(){
+  const sid=window._adminSport; const st=states[sid];
+  const allMatches=[...st.octavos,...st.cuartos,...st.semis,...st.final];
+  allMatches.forEach(match=>{
+    const h=document.getElementById(`hora_${sid}_${match.id}`)?.value;
+    const c=document.getElementById(`cancha_${sid}_${match.id}`)?.value;
+    if(h!==undefined) match.hora=h||'';
+    if(c!==undefined) match.cancha=c||'';
+  });
+  saveState(sid);
+  showToast('✓ Horarios y canchas guardados');
+};
+
+window.resetSport=function(){
+  const sid=window._adminSport;
+  if(!confirm(`¿Reiniciar ${SPORTS[sid].label}?`)) return;
+  states[sid]=defaultState(sid); saveState(sid); renderAdminSetup(sid); showToast('Deporte reiniciado');
+};
+
+document.getElementById('adminModal').addEventListener('click',function(e){ if(e.target===this) window.closeAdminModal(); });
+
+// ═══════════════════════════════
+//  MODAL RESULTADOS
+// ═══════════════════════════════
+let resultsLoggedIn=false;
+window._resultsOpen=false;
+window._resultsSport='futsal-v';
+
+window.openResultsModal=function(){
+  document.getElementById('resultsModal').style.display='flex';
+  window._resultsOpen=true;
+  if(!resultsLoggedIn){
+    document.getElementById('resultsLoginPanel').style.display='block';
+    document.getElementById('resultsPanel').style.display='none';
+    document.getElementById('resultsLoginSuccess').style.display='none';
+  } else { showResultsPanel(); }
+  document.getElementById('resultsPwInput').value='';
+  document.getElementById('resultsLoginError').style.display='none';
+  setTimeout(()=>document.getElementById('resultsPwInput').focus(),100);
+};
+window.closeResultsModal=function(){
+  document.getElementById('resultsModal').style.display='none';
+  window._resultsOpen=false;
+};
+
+window.doResultsLogin=function(){
+  if(document.getElementById('resultsPwInput').value===PW_RESULTS){
+    resultsLoggedIn=true;
+    document.getElementById('resultsLoginPanel').style.display='none';
+    const ok=document.getElementById('resultsLoginSuccess');
+    ok.style.display='flex';
+    setTimeout(()=>{ok.style.display='none';showResultsPanel();},1400);
+  } else {
+    document.getElementById('resultsLoginError').style.display='block';
+    document.getElementById('resultsPwInput').value='';
+    document.getElementById('resultsPwInput').focus();
+  }
+};
+
+function showResultsPanel(){
+  document.getElementById('resultsLoginPanel').style.display='none';
+  document.getElementById('resultsLoginSuccess').style.display='none';
+  document.getElementById('resultsPanel').style.display='block';
+  renderResultsMatches(window._resultsSport);
+}
+
+window.switchResultsTab=function(sid,btn){
+  window._resultsSport=sid;
+  document.querySelectorAll('#resultsSportTabs .modal-sport-tab').forEach(b=>b.classList.remove('active-results'));
+  btn.classList.add('active-results');
+  renderResultsMatches(sid);
+};
+
+function renderResultsMatches(sid){
+  const st=states[sid];
+  const sections=[
+    {id:'resultsOctavos',label:'Octavos de Final',matches:st.octavos},
+    {id:'resultsCuartos',label:'Cuartos de Final',matches:st.cuartos},
+    {id:'resultsSemis',  label:'Semifinal',        matches:st.semis  },
+    {id:'resultsFinal',  label:'Final',             matches:st.final  }
+  ];
+  sections.forEach(({id,label,matches})=>{
+    const container=document.getElementById(id);
+    if(!container) return;
+    if(!matches||matches.length===0){container.innerHTML='';return;}
+    container.innerHTML=`<div class="results-section-title">${label}</div>`;
+    matches.forEach(match=>{
+      const tbd=match.teamA==='Por definir'||match.teamB==='Por definir';
+      const row=document.createElement('div'); row.className='admin-match-row';
+      row.innerHTML=`
+        <div class="admin-match-id">${match.id}</div>
+        <div class="admin-teams">
+          <div class="admin-team-name">${escH(match.teamA)}</div>
+          <input type="number" class="score-input" id="rs_a_${sid}_${match.id}"
+            value="${match.scoreA!==null?match.scoreA:''}" min="0" max="99" ${tbd?'disabled':''}>
+          <span class="vs-label">:</span>
+          <input type="number" class="score-input" id="rs_b_${sid}_${match.id}"
+            value="${match.scoreB!==null?match.scoreB:''}" min="0" max="99" ${tbd?'disabled':''}>
+          <div class="admin-team-name">${escH(match.teamB)}</div>
+        </div>
+        <button class="btn-save-match" onclick="window._saveMatch('${sid}','${match.id}')" ${tbd?'disabled':''}>Guardar</button>
+      `;
+      container.appendChild(row);
+    });
+  });
+}
+
+window._saveMatch=function(sid,matchId){
+  const sa=document.getElementById(`rs_a_${sid}_${matchId}`)?.value;
+  const sb=document.getElementById(`rs_b_${sid}_${matchId}`)?.value;
+  if(sa===''||sb===''||sa==null||sb==null){showToast('Ingresa ambos marcadores','error');return;}
+  const saN=parseInt(sa),sbN=parseInt(sb);
+  if(isNaN(saN)||isNaN(sbN)||saN<0||sbN<0){showToast('Marcadores inválidos','error');return;}
+  if(saN===sbN){showToast('No puede haber empate en eliminatoria','error');return;}
+  const st=states[sid];
+  const match=[...st.octavos,...st.cuartos,...st.semis,...st.final].find(m=>m.id===matchId);
+  if(!match) return;
+  match.scoreA=saN; match.scoreB=sbN;
+  match.winner=saN>sbN?match.teamA:match.teamB;
+  propagate(st); saveState(sid);
+  renderResultsMatches(sid);
+  showToast(`✓ ${match.winner} avanza`);
+};
+
+document.getElementById('resultsModal').addEventListener('click',function(e){ if(e.target===this) window.closeResultsModal(); });
+
+// ═══════════════════════════════
+//  TOAST & UTILS
+// ═══════════════════════════════
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=type==='error'?'#c0392b':'var(--teal)';
+  t.style.color=type==='error'?'#fff':'var(--navy-dark)';
+  t.style.display='block';
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.style.display='none',3200);
+}
+function escH(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ═══════════════════════════════
+//  INIT
+// ═══════════════════════════════
+Object.keys(SPORTS).forEach(sid=>renderPanel(sid));
+switchTab('futsal-v');
+</script>
+</body>
+</html>
